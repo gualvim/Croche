@@ -1104,10 +1104,10 @@ section:not(.hero){padding-top:30px;padding-bottom:30px}
     hideTimer=setTimeout(function(){
       container.hidden=true;
       container.replaceChildren();
-      if(index<buyers.length&&remaining>0)nextTimer=setTimeout(showNext,6000);
+      if(index<buyers.length&&remaining>0)nextTimer=setTimeout(showNext,10000);
     },4000);
   }
-  nextTimer=setTimeout(showNext,6000);
+  nextTimer=setTimeout(showNext,10000);
   window.addEventListener('pagehide',function(){clearTimeout(nextTimer);clearTimeout(hideTimer);},{once:true});
 })();
 </script></body></html>
