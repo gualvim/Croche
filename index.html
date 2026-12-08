@@ -573,6 +573,29 @@ section:not(.hero){padding-top:30px;padding-bottom:30px}
 .notification-content{min-width:0;font-size:13px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
 .notification-stock{display:block;margin-top:4px;color:#766658;font-size:12px;line-height:1.3;white-space:normal}
 @media(max-width:600px){.notification-container{bottom:12px;left:12px;width:min(310px,calc(100vw - 24px))}.notification{padding:8px 10px}}
+</style><style id="upgrade-popup">
+html.upgrade-open,body.upgrade-open{overflow:hidden}
+#downsell-overlay{background:rgba(35,25,19,.68);padding:12px;overscroll-behavior:contain}
+#downsell-overlay .downsell-modal{width:min(100%,460px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:20px 22px 18px;border:1px solid #DFCCB2;border-radius:20px;box-shadow:0 18px 55px rgba(35,25,19,.3)}
+#downsell-overlay .downsell-close{top:10px;right:10px;width:36px;height:36px;font-size:1.1rem;line-height:1;z-index:1}
+#downsell-overlay .downsell-eyebrow{margin:0 34px 7px;font-size:.73rem;line-height:1.35;letter-spacing:.06em}
+#downsell-overlay .downsell-title{font-size:clamp(1.25rem,4.5vw,1.55rem);line-height:1.2;margin:0 0 8px}
+#downsell-overlay .downsell-subtitle{font-size:.88rem;line-height:1.45;margin:0 0 13px}
+#downsell-overlay .downsell-price-box{gap:12px;padding:10px 12px;margin:0 0 13px}
+#downsell-overlay .downsell-price-de{gap:0}
+#downsell-overlay .downsell-price-de span:first-child{font-size:.7rem;color:#766658!important}
+#downsell-overlay .downsell-old{font-size:1.1rem;color:#DC2626!important}
+#downsell-overlay .downsell-divider-v{height:33px}
+#downsell-overlay .downsell-new{font-size:clamp(1.65rem,6vw,2rem);line-height:1.1;color:#16803D!important;white-space:nowrap}
+#downsell-overlay .downsell-list{gap:6px;margin:0 0 15px}
+#downsell-overlay .downsell-list li{gap:9px;font-size:.84rem;line-height:1.35;font-weight:600}
+#downsell-overlay .downsell-check{width:18px;height:18px;margin-top:0;background:#16803D!important}
+#downsell-overlay .downsell-cta{min-height:48px;display:flex;align-items:center;justify-content:center;padding:11px 14px;margin-bottom:8px;font-size:.89rem;line-height:1.3;background:#16A34A!important;box-shadow:0 5px 15px #16A34A35!important;animation:none}
+#downsell-overlay .downsell-cta:hover{background:#15803D!important}
+#downsell-overlay .downsell-decline{min-height:43px;display:flex;align-items:center;justify-content:center;padding:9px 12px;margin-bottom:10px;font-size:.86rem;background:#fff!important;border:1px solid #DFCCB2!important;color:#766658!important}
+#downsell-overlay .downsell-footnote{font-size:.72rem;line-height:1.35;color:#766658!important}
+#downsell-overlay a[aria-disabled="true"]{cursor:not-allowed;opacity:.6}
+@media(max-width:390px){#downsell-overlay .downsell-modal{padding:17px 16px 15px}#downsell-overlay .downsell-list{gap:5px}#downsell-overlay .downsell-list li{font-size:.81rem}}
 </style><!-- PIXEL AQUI --></head>
 <body>
 <div class="urgency-banner" data-urgency-state="verified" data-urgency-source="Propietario: confirma expresamente que dispone de las pruebas de la oferta en esta conversación">
@@ -794,7 +817,7 @@ section:not(.hero){padding-top:30px;padding-bottom:30px}
 <span class="new-price" style="font-size:2.8rem;">US$ 4.90</span>
 <span class="period">Pago único · El monto se convertirá a tu moneda local en la página de pago.</span>
 </div>
-<a class="plan-button basic-button botao-checkout" data-checkout-pendente="true" role="link" aria-disabled="true" tabindex="0" title="Compra aún no habilitada: enlace de pago pendiente">COMPRAR AHORA</a>
+<a class="plan-button basic-button botao-checkout" data-checkout-pendente="true" role="button" aria-haspopup="dialog" aria-controls="downsell-overlay" tabindex="0">COMPRAR AHORA</a>
 <div class="prefer-bonus-box" data-proof-source="El propietario confirmó que dispone de pruebas de las afirmaciones de la oferta en esta conversación">
 <p class="prefer-bonus-text">⚠️ El 92 % de nuestros clientes elige el Plan Completo.</p>
 <div class="prefer-bonus-arrow"><span>↓</span></div>
@@ -897,29 +920,30 @@ section:not(.hero){padding-top:30px;padding-bottom:30px}
 </footer>
 <div class="notification-container" hidden="" id="notification-container" data-historical-start="20" aria-live="polite" aria-atomic="true"></div>
 <div class="downsell-overlay" hidden="" id="downsell-overlay">
-<div class="downsell-modal">
-<button class="downsell-close" type="button">✕</button>
-<p class="downsell-eyebrow"></p>
-<h3 class="downsell-title"></h3>
-<p class="downsell-subtitle"> <strong></strong> </p>
+<div class="downsell-modal" role="dialog" aria-modal="true" aria-labelledby="upgrade-title" aria-describedby="upgrade-subtitle" tabindex="-1">
+<button class="downsell-close" type="button" aria-label="Cerrar oferta especial">✕</button>
+<p class="downsell-eyebrow">🧶 OFERTA EXCLUSIVA PARA TI</p>
+<h3 class="downsell-title" id="upgrade-title">¡Espera! ¡Tenemos una oferta especial!</h3>
+<p class="downsell-subtitle" id="upgrade-subtitle">Llévate el <strong>Plan Completo</strong> con los 4 bonos exclusivos a un precio especial antes de finalizar tu compra.</p>
 <div class="downsell-price-box">
 <div class="downsell-price-de">
-<span></span>
-<span class="downsell-old"></span>
+<span>ANTES:</span>
+<span class="downsell-old">US$ 9.90</span>
 </div>
 <div class="downsell-divider-v"></div>
-<span class="downsell-new"></span>
+<div><span style="display:block;font-size:.7rem;font-weight:700;color:#766658">AHORA:</span><span class="downsell-new">US$ 7.90</span></div>
 </div>
 <ul class="downsell-list">
-<li><span class="downsell-check">✓</span> </li>
-<li><span class="downsell-check">✓</span> </li>
-<li><span class="downsell-check">✓</span> </li>
-<li><span class="downsell-check">✓</span> </li>
-<li><span class="downsell-check">✓</span> </li>
+<li><span class="downsell-check" aria-hidden="true">✓</span> Guía Maestra de Acabados en Crochet – 35 técnicas</li>
+<li><span class="downsell-check" aria-hidden="true">✓</span> Bono 1: SOS Crochet</li>
+<li><span class="downsell-check" aria-hidden="true">✓</span> Bono 2: 20 Bordes y Puntillas</li>
+<li><span class="downsell-check" aria-hidden="true">✓</span> Bono 3: Bloqueo y Acabado Final</li>
+<li><span class="downsell-check" aria-hidden="true">✓</span> Bono 4: Cambio de Color</li>
+<li><span class="downsell-check" aria-hidden="true">✓</span> Acceso inmediato y de por vida</li>
 </ul>
-<a class="downsell-cta" aria-disabled="true"></a>
-<a class="downsell-decline" aria-disabled="true"></a>
-<p class="downsell-footnote"></p>
+<a class="downsell-cta" aria-disabled="true" tabindex="-1">🎁 ¡QUIERO EL PLAN COMPLETO POR US$ 7.90!</a>
+<a class="downsell-decline" aria-disabled="true" tabindex="-1">Continuar con el Plan Básico</a>
+<p class="downsell-footnote">🛡️ Oferta especial antes de finalizar tu pedido.</p>
 </div>
 </div>
 <script>
@@ -1057,6 +1081,90 @@ section:not(.hero){padding-top:30px;padding-bottom:30px}
       var interval = setInterval(function () { if (!update()) clearInterval(interval); }, 1000);
     }
   }
+})();
+</script>
+<script id="upgrade-popup-js">
+(function(){
+  'use strict';
+  var CHECKOUT_PROMOCIONAL_COMPLETO = '';
+  var basicTrigger=document.querySelector('.basic-button.botao-checkout');
+  var overlay=document.getElementById('downsell-overlay');
+  if(!basicTrigger||!overlay)return;
+  var modal=overlay.querySelector('.downsell-modal');
+  var closeButton=overlay.querySelector('.downsell-close');
+  var promoButton=overlay.querySelector('.downsell-cta');
+  var basicButton=overlay.querySelector('.downsell-decline');
+  function isTrackingKey(key){return /^(utm_[a-z0-9_]+|src|sck)$/i.test(key);}
+  function trackedUrl(base){
+    if(!base)return '';
+    try{
+      var target=new URL(base,window.location.href);
+      if(target.protocol!=='https:')return '';
+      var incoming=[];
+      new URLSearchParams(window.location.search).forEach(function(value,key){
+        if(isTrackingKey(key))incoming.push([key,value]);
+      });
+      var keys=Array.from(new Set(incoming.map(function(pair){return pair[0].toLowerCase();})));
+      keys.forEach(function(key){
+        Array.from(target.searchParams.keys()).forEach(function(existing){
+          if(existing.toLowerCase()===key)target.searchParams.delete(existing);
+        });
+      });
+      incoming.forEach(function(pair){target.searchParams.append(pair[0],pair[1]);});
+      return target.href;
+    }catch(error){return '';}
+  }
+  function setLink(button,url){
+    if(url){
+      button.href=url;
+      button.removeAttribute('aria-disabled');
+      button.removeAttribute('tabindex');
+    }else{
+      button.removeAttribute('href');
+      button.setAttribute('aria-disabled','true');
+      button.setAttribute('tabindex','-1');
+    }
+  }
+  function openPopup(event){
+    if(event)event.preventDefault();
+    setLink(promoButton,trackedUrl(CHECKOUT_PROMOCIONAL_COMPLETO));
+    setLink(basicButton,trackedUrl(basicTrigger.getAttribute('href')));
+    overlay.hidden=false;
+    overlay.classList.add('active');
+    document.documentElement.classList.add('upgrade-open');
+    document.body.classList.add('upgrade-open');
+    closeButton.focus();
+  }
+  function closePopup(){
+    overlay.classList.remove('active');
+    overlay.hidden=true;
+    document.documentElement.classList.remove('upgrade-open');
+    document.body.classList.remove('upgrade-open');
+    basicTrigger.focus();
+  }
+  basicTrigger.addEventListener('click',openPopup);
+  basicTrigger.addEventListener('keydown',function(event){
+    if(event.key===' '||event.key==='Enter')openPopup(event);
+  });
+  var premiumOriginal=document.querySelector('.premium-button.botao-checkout');
+  if(premiumOriginal)premiumOriginal.addEventListener('click',function(){
+    var url=trackedUrl(premiumOriginal.getAttribute('href'));
+    if(url)premiumOriginal.href=url;
+  });
+  closeButton.addEventListener('click',closePopup);
+  overlay.addEventListener('keydown',function(event){
+    if(event.key==='Escape'){event.preventDefault();closePopup();return;}
+    if(event.key!=='Tab')return;
+    var focusables=[closeButton,promoButton,basicButton].filter(function(element){return element.getAttribute('aria-disabled')!=='true';});
+    var first=focusables[0],last=focusables[focusables.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  });
+  [promoButton,basicButton].forEach(function(button){
+    button.addEventListener('click',function(event){
+      if(button.getAttribute('aria-disabled')==='true')event.preventDefault();
+    });
+  });
 })();
 </script>
 <script id="popup-compras-historicas-js">

@@ -4,7 +4,7 @@ Site estático pronto para receber os links de checkout e ser publicado pelo Git
 
 ## Antes de abrir as vendas
 
-1. Receber as URLs HTTPS dos checkouts do Kit Básico e do Plan Completo. Atualizar os dois links `.botao-checkout` em `index.html`, removendo `data-checkout-pendente`, `aria-disabled`, `tabindex="0"` e o título de compra indisponível. Conferir cada destino no navegador.
+1. Receber as três URLs HTTPS: Kit Básico (US$ 4.90), Plan Completo normal (US$ 9.90) e Plan Completo promocional (US$ 7.90). Inserir as duas primeiras nos respectivos `.botao-checkout` e a terceira na variável `CHECKOUT_PROMOCIONAL_COMPLETO` de `script#upgrade-popup-js`. No botão Básico, manter `role="button"`, `aria-haspopup` e `aria-controls`, pois ele abre o popup. Remover os marcadores de checkout pendente e o estado desabilitado dos links que forem ativados. Conferir os três destinos e a passagem de UTM, SRC e SCK.
 2. Confirmar o endereço final do site e trocar `og:image` por URL absoluta de `img/social-crochet.webp`.
 3. Conferir no checkout as condições exibidas na página: US$ 4.90 e US$ 9.90, garantia de 7 dias, entrega imediata por e-mail e acesso vitalício.
 4. Validar a página publicada em celular e computador, inclusive imagens, botões, carrossel e popup. Não tratar os botões atualmente desativados como checkout funcional.
@@ -17,4 +17,4 @@ A página usa Google Fonts; o restante das imagens, estilos e scripts é local. 
 
 ## Validação do pacote
 
-As 28 imagens referenciadas existem, os seis destinos de rolagem interna existem e os três scripts embutidos passaram na verificação de sintaxe. O verificador antigo da skill ainda exige `.plans-timer`, componente removido da página por solicitação do proprietário; esse diagnóstico não deve ser corrigido recolocando o contador. Os avisos de checkout permanecem até receber os links reais.
+As 28 imagens referenciadas existem e os seis destinos de rolagem interna existem. O verificador antigo da skill ainda exige `.plans-timer`, componente removido da página por solicitação do proprietário; esse diagnóstico não deve ser corrigido recolocando o contador. Os avisos de checkout permanecem até receber os links reais.
