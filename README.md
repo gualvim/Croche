@@ -1,0 +1,16 @@
+# Página de vendas — Guía Maestra de Acabados en Crochet
+
+Site estático pronto para receber os links de checkout e ser publicado pelo GitHub e pela Vercel. Os arquivos servidos são `index.html` e `img/`; não há build, dependências ou variáveis de ambiente.
+
+## Antes de abrir as vendas
+
+1. Receber as URLs HTTPS dos checkouts do Kit Básico e do Plan Completo. Atualizar os dois links `.botao-checkout` em `index.html`, removendo `data-checkout-pendente`, `aria-disabled`, `tabindex="0"` e o título de compra indisponível. Conferir cada destino no navegador.
+2. Confirmar o endereço final do site e trocar `og:image` por URL absoluta de `img/social-crochet.webp`.
+3. Conferir no checkout as condições exibidas na página: US$ 4.90 e US$ 9.90, garantia de 7 dias, entrega imediata por e-mail e acesso vitalício.
+4. Validar a página publicada em celular e computador, inclusive imagens, botões, carrossel e popup. Não tratar os botões atualmente desativados como checkout funcional.
+
+## GitHub e Vercel
+
+Esta pasta pode ser usada como a raiz de um repositório GitHub. Na Vercel, importe o repositório, escolha o preset **Other** e sirva a raiz do projeto, sem comando de build. `index.html` deve ficar na raiz do repositório, ao lado de `img/`.
+
+A página usa Google Fonts; o restante das imagens, estilos e scripts é local. Não coloque PDFs dos entregáveis, arquivos de análise, backups ou materiais de trabalho neste repositório público.
