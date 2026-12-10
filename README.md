@@ -4,9 +4,9 @@ Site estático pronto para receber os links de checkout e ser publicado pelo Git
 
 ## Antes de abrir as vendas
 
-1. Receber as três URLs HTTPS: Kit Básico (US$ 4.90), Plan Completo normal (US$ 9.90) e Plan Completo promocional (US$ 7.90). Inserir as duas primeiras nos respectivos `.botao-checkout` e a terceira na variável `CHECKOUT_PROMOCIONAL_COMPLETO` de `script#upgrade-popup-js`. No botão Básico, manter `role="button"`, `aria-haspopup` e `aria-controls`, pois ele abre o popup. Remover os marcadores de checkout pendente e o estado desabilitado dos links que forem ativados. Conferir os três destinos e a passagem de UTM, SRC e SCK.
+1. Receber as três URLs HTTPS: Kit Básico (US$ 3.90), Plan Completo normal (US$ 8.90) e Plan Completo promocional (US$ 6.90). Inserir as duas primeiras nos respectivos `.botao-checkout` e a terceira na variável `CHECKOUT_PROMOCIONAL_COMPLETO` de `script#upgrade-popup-js`. No botão Básico, manter `role="button"`, `aria-haspopup` e `aria-controls`, pois ele abre o popup. Remover os marcadores de checkout pendente e o estado desabilitado dos links que forem ativados. Conferir os três destinos e a passagem de UTM, SRC e SCK.
 2. Confirmar o endereço final do site e trocar `og:image` por URL absoluta de `img/social-crochet.webp`.
-3. Conferir no checkout as condições exibidas na página: US$ 4.90 e US$ 9.90, garantia de 7 dias, entrega imediata por e-mail e acesso vitalício.
+3. Conferir no checkout as condições exibidas na página: US$ 3.90 e US$ 8.90, garantia de 7 dias, entrega imediata por e-mail e acesso vitalício.
 4. Validar a página publicada em celular e computador, inclusive imagens, botões, carrossel e popup. Não tratar os botões atualmente desativados como checkout funcional.
 
 ## GitHub e Vercel
