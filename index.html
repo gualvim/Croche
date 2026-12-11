@@ -596,8 +596,23 @@ html.upgrade-open,body.upgrade-open{overflow:hidden}
 #downsell-overlay .downsell-footnote{font-size:.72rem;line-height:1.35;color:#766658!important}
 #downsell-overlay a[aria-disabled="true"]{cursor:not-allowed;opacity:.6}
 @media(max-width:390px){#downsell-overlay .downsell-modal{padding:17px 16px 15px}#downsell-overlay .downsell-list{gap:5px}#downsell-overlay .downsell-list li{font-size:.81rem}}
-</style><!-- PIXEL AQUI --></head>
+</style>
+<!-- Meta Pixel: somente PageView; eventos automáticos desativados. -->
+<script id="meta-pixel-pageview">
+!function(f,b,e,v,n,t,s){
+if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '1485843849540360');
+fbq('init', '1485843849540360');
+fbq('track', 'PageView');
+</script>
+</head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1485843849540360&amp;ev=PageView&amp;noscript=1"/></noscript>
 <div class="urgency-banner" data-urgency-state="verified" data-urgency-source="Propietario: confirma expresamente que dispone de las pruebas de la oferta en esta conversación">
 <div class="container urgency-inner">
 <p class="urgency-text">⚠️ OFERTA VÁLIDA SOLO HOY – <span id="urgency-date">26/11/2026</span></p>

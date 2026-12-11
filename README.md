@@ -13,8 +13,12 @@ Site estático com os três links de checkout Hotmart configurados, publicado pe
 
 Esta pasta pode ser usada como a raiz de um repositório GitHub. Na Vercel, importe o repositório, escolha o preset **Other** e sirva a raiz do projeto, sem comando de build. `index.html` deve ficar na raiz do repositório, ao lado de `img/`.
 
-A página usa Google Fonts; o restante das imagens, estilos e scripts é local. Não coloque PDFs dos entregáveis, arquivos de análise, backups ou materiais de trabalho neste repositório público.
+A página usa Google Fonts e o script externo do Pixel da Meta; as imagens e os demais estilos e scripts são locais. Não coloque PDFs dos entregáveis, arquivos de análise, backups ou materiais de trabalho neste repositório público.
 
 ## Validação do pacote
 
 As 28 imagens referenciadas existem e os seis destinos de rolagem interna existem. O verificador antigo da skill ainda exige `.plans-timer`, componente removido da página por solicitação do proprietário; esse diagnóstico não deve ser corrigido recolocando o contador. Os links de checkout foram fornecidos pelo proprietário e ativados nos respectivos botões, incluindo os dois destinos do popup.
+
+## Pixel da Meta
+
+Pixel `1485843849540360` instalado uma única vez, enviando somente `PageView` no carregamento. A configuração automática está desativada (`autoConfig: false`), e o fallback para navegadores sem JavaScript também envia somente `PageView`. A página não dispara eventos de clique, `InitiateCheckout` ou `Purchase`; checkout e compra ficam na integração da Hotmart. Não há API de Conversões nem token no HTML ou na Vercel.
