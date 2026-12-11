@@ -1,6 +1,6 @@
 # Página de vendas — Guía Maestra de Acabados en Crochet
 
-Site estático com os três links de checkout Hotmart configurados, publicado pelo GitHub e pela Vercel. Os arquivos servidos são `index.html` e `img/`; não há build, dependências ou variáveis de ambiente.
+Página estática com os três links de checkout Hotmart configurados, publicada pelo GitHub e pela Vercel. Os arquivos públicos são `index.html` e `img/`. A função Node.js `api/meta-pageview.js` envia o PageView pela API de Conversões; não há build nem dependências externas.
 
 ## Antes de abrir as vendas
 
@@ -19,6 +19,22 @@ A página usa Google Fonts e o script externo do Pixel da Meta; as imagens e os 
 
 As 28 imagens referenciadas existem e os seis destinos de rolagem interna existem. O verificador antigo da skill ainda exige `.plans-timer`, componente removido da página por solicitação do proprietário; esse diagnóstico não deve ser corrigido recolocando o contador. Os links de checkout foram fornecidos pelo proprietário e ativados nos respectivos botões, incluindo os dois destinos do popup.
 
-## Pixel da Meta
+## Pixel e API de Conversões da Meta
 
-Pixel `1485843849540360` instalado uma única vez, enviando somente `PageView` no carregamento. A configuração automática está desativada (`autoConfig: false`), e o fallback para navegadores sem JavaScript também envia somente `PageView`. A página não dispara eventos de clique, `InitiateCheckout` ou `Purchase`; checkout e compra ficam na integração da Hotmart. Não há API de Conversões nem token no HTML ou na Vercel.
+Pixel `1485843849540360`, somente `PageView`. A configuração automática está desativada (`autoConfig: false`). O fallback sem JavaScript envia somente PageView pelo navegador. A página não dispara `InitiateCheckout` ou `Purchase`; checkout e compra ficam na integração da Hotmart.
+
+Cada carregamento gera um ID único compartilhado por `eventID` no Pixel e `event_id` na API. O envio ao servidor acontece uma vez, após 1 segundo ou na saída da página (o que ocorrer primeiro), sem bloquear navegação. O pixel funciona mesmo se a API estiver indisponível. A API usa IP, user-agent e cookies `_fbp`/`_fbc` disponíveis; se existir `fbclid` real na URL, pode compor o `fbc`. Não coleta nome, e-mail ou telefone.
+
+### Ativação na Vercel
+
+1. Projeto `sos_croche` → Settings → Environment Variables.
+2. Adicionar `META_CAPI_ACCESS_TOKEN` com o token do conjunto de dados/pixel acima, tipo **Secret** e ambiente **Production**. Não usar prefixo público nem colocar o token no HTML ou no Git.
+3. Salvar e fazer **Redeploy** do último deployment de produção. Alterar a variável não atualiza deployments existentes.
+4. Opcional para validação: cadastrar `META_CAPI_TEST_EVENT_CODE` com o código de Eventos de teste da Meta, redeployar, conferir e remover a variável ao terminar (seguido de novo redeploy).
+5. No Gerenciador de Eventos, conferir PageView recebido por Navegador e Servidor com o mesmo ID e deduplicação. A validação no navegador será feita pelo proprietário.
+
+Sem token, a função responde `503 not_configured` e o PageView do navegador continua funcionando. Em Preview, não há envio pela API. O endpoint aceita apenas POST JSON de `https://soscroche.vercel.app`, páginas `/` e `/index.html`; evento, pixel e destino Meta são fixos. Mudanças de domínio devem ser atualizadas tanto no HTML como na função. Usa Graph API `v25.0`; o token nunca é devolvido ao cliente nem registrado em logs. Valores arbitrários da query e fragmentos são excluídos de `event_source_url`.
+
+### Verificação local
+
+Execute `node --test tests/*.test.cjs`. Os testes simulam a Meta e não enviam eventos reais. O ZIP inclui `api/meta-pageview.js`: publicar somente o HTML em hospedagem estática mantém apenas o Pixel; o envio de servidor exige a função e o segredo na Vercel.

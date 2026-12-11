@@ -597,7 +597,7 @@ html.upgrade-open,body.upgrade-open{overflow:hidden}
 #downsell-overlay a[aria-disabled="true"]{cursor:not-allowed;opacity:.6}
 @media(max-width:390px){#downsell-overlay .downsell-modal{padding:17px 16px 15px}#downsell-overlay .downsell-list{gap:5px}#downsell-overlay .downsell-list li{font-size:.81rem}}
 </style>
-<!-- Meta Pixel: somente PageView; eventos automáticos desativados. -->
+<!-- Meta Pixel + API: somente PageView com deduplicação; eventos automáticos desativados. -->
 <script id="meta-pixel-pageview">
 !function(f,b,e,v,n,t,s){
 if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -606,9 +606,46 @@ if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
 s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
 }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('set', 'autoConfig', false, '1485843849540360');
-fbq('init', '1485843849540360');
-fbq('track', 'PageView');
+(function () {
+  if (window.__sosMetaPageView) return;
+  window.__sosMetaPageView = true;
+  var randomId;
+  if (window.crypto && window.crypto.randomUUID) {
+    randomId = window.crypto.randomUUID();
+  } else {
+    randomId = Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  }
+  var eventId = 'pv_' + randomId;
+  var eventTime = Math.floor(Date.now() / 1000);
+  fbq('set', 'autoConfig', false, '1485843849540360');
+  fbq('init', '1485843849540360');
+  fbq('track', 'PageView', {}, { eventID: eventId });
+
+  // A mesma visita usa o mesmo ID no navegador e na API.
+  if (window.location.origin !== 'https://soscroche.vercel.app' || !window.fetch) return;
+  var page = new URL(window.location.href);
+  var payload = {
+    eventId: eventId,
+    eventTime: eventTime,
+    pageUrl: page.origin + page.pathname,
+    fbclid: page.searchParams.get('fbclid') || undefined
+  };
+  var submitted = false;
+  function sendServerPageView() {
+    if (submitted) return;
+    submitted = true;
+    window.fetch('/api/meta-pageview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      keepalive: true,
+      body: JSON.stringify(payload)
+    }).catch(function () { /* O pixel continua independente da API. */ });
+  }
+  // Aguarda os cookies do pixel, mas também envia se a pessoa sair antes.
+  window.setTimeout(sendServerPageView, 1000);
+  window.addEventListener('pagehide', sendServerPageView, { once: true });
+})();
 </script>
 </head>
 <body>
