@@ -1146,23 +1146,52 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
   var closeButton=overlay.querySelector('.downsell-close');
   var promoButton=overlay.querySelector('.downsell-cta');
   var basicButton=overlay.querySelector('.downsell-decline');
-  function isTrackingKey(key){return /^(utm_[a-z0-9_]+|src|sck)$/i.test(key);}
+  var trackingStorageKey='sos-crochet:checkout-tracking:v1';
+  var trackingInMemory=null;
+  function isTrackingKey(key){return /^(utm_[a-z0-9_]+|src|sck|xcod)$/i.test(key);}
+  function trackingFromQuery(){
+    var params=Object.create(null);
+    new URLSearchParams(window.location.search).forEach(function(value,key){
+      if(isTrackingKey(key)&&value!=='')params[key.toLowerCase()]=value;
+    });
+    return params;
+  }
+  function trackingParams(){
+    var incoming=trackingFromQuery();
+    if(Object.keys(incoming).length){
+      // Uma nova entrada de campanha substitui o conjunto anterior, sem misturar origens.
+      trackingInMemory=incoming;
+      try{window.sessionStorage.setItem(trackingStorageKey,JSON.stringify(incoming));}catch(error){}
+    }else if(trackingInMemory===null){
+      trackingInMemory=Object.create(null);
+      try{
+        var stored=JSON.parse(window.sessionStorage.getItem(trackingStorageKey)||'null');
+        if(stored&&typeof stored==='object'&&!Array.isArray(stored)){
+          Object.keys(stored).forEach(function(key){
+            if(isTrackingKey(key)&&typeof stored[key]==='string'&&stored[key]!==''){
+              trackingInMemory[key.toLowerCase()]=stored[key];
+            }
+          });
+        }
+      }catch(error){}
+    }
+    return trackingInMemory;
+  }
   function trackedUrl(base){
     if(!base)return '';
     try{
       var target=new URL(base,window.location.href);
-      if(target.protocol!=='https:')return '';
-      var incoming=[];
-      new URLSearchParams(window.location.search).forEach(function(value,key){
-        if(isTrackingKey(key))incoming.push([key,value]);
+      if(target.protocol!=='https:'||target.hostname!=='pay.hotmart.com')return '';
+      var merged=Object.create(null);
+      target.searchParams.forEach(function(value,key){
+        if(isTrackingKey(key))merged[key.toLowerCase()]=value;
       });
-      var keys=Array.from(new Set(incoming.map(function(pair){return pair[0].toLowerCase();})));
-      keys.forEach(function(key){
-        Array.from(target.searchParams.keys()).forEach(function(existing){
-          if(existing.toLowerCase()===key)target.searchParams.delete(existing);
-        });
+      var incoming=trackingParams();
+      Object.keys(incoming).forEach(function(key){merged[key]=incoming[key];});
+      Array.from(target.searchParams.keys()).forEach(function(key){
+        if(isTrackingKey(key))target.searchParams.delete(key);
       });
-      incoming.forEach(function(pair){target.searchParams.append(pair[0],pair[1]);});
+      Object.keys(merged).forEach(function(key){target.searchParams.set(key,merged[key]);});
       return target.href;
     }catch(error){return '';}
   }
@@ -1177,6 +1206,16 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
       button.setAttribute('tabindex','-1');
     }
   }
+  // Salva a atribuição e prepara todos os destinos, inclusive abrir em nova aba.
+  trackingParams();
+  document.querySelectorAll('a[href]').forEach(function(link){
+    var base=link.getAttribute('href');
+    try{if(new URL(base,window.location.href).hostname!=='pay.hotmart.com')return;}catch(error){return;}
+    function updateTracking(){setLink(link,trackedUrl(base));}
+    updateTracking();
+    link.addEventListener('click',updateTracking);
+    link.addEventListener('auxclick',updateTracking);
+  });
   function openPopup(event){
     if(event)event.preventDefault();
     setLink(promoButton,trackedUrl(CHECKOUT_PROMOCIONAL_COMPLETO));
@@ -1197,11 +1236,6 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
   basicTrigger.addEventListener('click',openPopup);
   basicTrigger.addEventListener('keydown',function(event){
     if(event.key===' '||event.key==='Enter')openPopup(event);
-  });
-  var premiumOriginal=document.querySelector('.premium-button.botao-checkout');
-  if(premiumOriginal)premiumOriginal.addEventListener('click',function(){
-    var url=trackedUrl(premiumOriginal.getAttribute('href'));
-    if(url)premiumOriginal.href=url;
   });
   closeButton.addEventListener('click',closePopup);
   overlay.addEventListener('keydown',function(event){
