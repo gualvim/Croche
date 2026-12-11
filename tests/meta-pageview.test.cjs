@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const { randomUUID } = require('node:crypto');
 const handler = require('../api/meta-pageview.js');
 
-const origin = 'https://soscroche.vercel.app';
+const origin = 'https://soscrochet.vercel.app';
 const envKeys = ['META_CAPI_ACCESS_TOKEN', 'META_CAPI_TEST_EVENT_CODE', 'VERCEL_ENV'];
 let savedEnv;
 beforeEach(() => {

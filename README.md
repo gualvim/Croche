@@ -33,7 +33,7 @@ Cada carregamento gera um ID único compartilhado por `eventID` no Pixel e `even
 4. Opcional para validação: cadastrar `META_CAPI_TEST_EVENT_CODE` com o código de Eventos de teste da Meta, redeployar, conferir e remover a variável ao terminar (seguido de novo redeploy).
 5. No Gerenciador de Eventos, conferir PageView recebido por Navegador e Servidor com o mesmo ID e deduplicação. A validação no navegador será feita pelo proprietário.
 
-Sem token, a função responde `503 not_configured` e o PageView do navegador continua funcionando. Em Preview, não há envio pela API. O endpoint aceita apenas POST JSON de `https://soscroche.vercel.app`, páginas `/` e `/index.html`; evento, pixel e destino Meta são fixos. Mudanças de domínio devem ser atualizadas tanto no HTML como na função. Usa Graph API `v25.0`; o token nunca é devolvido ao cliente nem registrado em logs. Valores arbitrários da query e fragmentos são excluídos de `event_source_url`.
+Sem token, a função responde `503 not_configured` e o PageView do navegador continua funcionando. Em Preview, não há envio pela API. O endpoint aceita apenas POST JSON de `https://soscrochet.vercel.app`, páginas `/` e `/index.html`; evento, pixel e destino Meta são fixos. Mudanças de domínio devem ser atualizadas tanto no HTML como na função. Usa Graph API `v25.0`; o token nunca é devolvido ao cliente nem registrado em logs. Valores arbitrários da query e fragmentos são excluídos de `event_source_url`.
 
 ### Verificação local
 

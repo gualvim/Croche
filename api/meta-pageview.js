@@ -3,7 +3,7 @@
 const { isIP } = require('node:net');
 
 const PIXEL_ID = '1485843849540360';
-const SITE_ORIGIN = 'https://soscroche.vercel.app';
+const SITE_ORIGIN = 'https://soscrochet.vercel.app';
 const GRAPH_VERSION = 'v25.0';
 const MAX_BODY_BYTES = 4096;
 
