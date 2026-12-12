@@ -647,6 +647,7 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
   window.addEventListener('pagehide', sendServerPageView, { once: true });
 })();
 </script>
+<script defer src="https://campaign-desk-collector-production.alvimtracker.workers.dev/tracker.js" data-site="6e907204-d235-4e66-a11a-9f77e28d9ca4" data-view-content="auto" referrerpolicy="origin"></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1485843849540360&amp;ev=PageView&amp;noscript=1"/></noscript>
@@ -1233,6 +1234,11 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
     document.body.classList.remove('upgrade-open');
     basicTrigger.focus();
   }
+  // O Básico abre o diálogo; não deve ser interceptado como saída para o checkout.
+  // Registrado antes do tracker defer, que respeita event.defaultPrevented.
+  document.addEventListener('click',function(event){
+    if(basicTrigger.contains(event.target))event.preventDefault();
+  },true);
   basicTrigger.addEventListener('click',openPopup);
   basicTrigger.addEventListener('keydown',function(event){
     if(event.key===' '||event.key==='Enter')openPopup(event);

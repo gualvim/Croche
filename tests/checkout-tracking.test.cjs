@@ -20,7 +20,7 @@ const storageKey = 'sos-crochet:checkout-tracking:v1';
 function element(href) {
   const attrs = href ? { href } : {};
   return {
-    attrs, handlers: {}, hidden: true,
+    attrs, handlers: {}, captureHandlers: [], hidden: true,
     classList: { add() {}, remove() {} },
     get href() { return attrs.href; }, set href(value) { attrs.href = value; },
     getAttribute(name) { return attrs[name] ?? null; },
@@ -28,8 +28,10 @@ function element(href) {
     removeAttribute(name) { delete attrs[name]; },
     addEventListener(type, handler) { (this.handlers[type] ||= []).push(handler); },
     focus() {},
+    contains(target) { return target === this; },
     click(type = 'click') {
-      const event = { preventDefault() { this.defaultPrevented = true; } };
+      const event = { target: this, preventDefault() { this.defaultPrevented = true; } };
+      if (type === 'click') for (const handler of this.captureHandlers) handler(event);
       for (const handler of this.handlers[type] || []) handler(event);
       return event;
     }
@@ -63,6 +65,11 @@ function page(search = query, storage = new Map(), options = {}) {
       }
     },
     document: {
+      addEventListener(type, handler, capture) {
+        if (type === 'click' && capture) {
+          for (const el of [basic, premium, promo, decline]) el.captureHandlers.push(handler);
+        }
+      },
       querySelector: selector => selector === '.basic-button.botao-checkout' ? basic : null,
       querySelectorAll: () => [basic, premium, promo, decline, unrelated],
       getElementById: id => id === 'downsell-overlay' ? overlay : null,
@@ -100,6 +107,24 @@ test('os quatro links recebem os oito parâmetros na carga e em todos os caminho
   assert.equal(premium.pathname, '/F108891261E');
   assert.equal(premium.searchParams.get('off'), 'e9t3l8tx');
   assert.equal(p.unrelated.href, 'https://example.com/?off=keep');
+});
+
+test('protege a abertura do popup de interceptadores de checkout na fase de captura', () => {
+  const p = page();
+  const intercepted = [];
+  // O tracker defer é carregado depois e ignora eventos já prevenidos.
+  for (const el of [p.basic, p.premium, p.promo, p.decline]) {
+    el.captureHandlers.push(event => {
+      if (!event.defaultPrevented) intercepted.push(el);
+    });
+  }
+  p.basic.click();
+  assert.equal(p.overlay.hidden, false);
+  assert.equal(intercepted.length, 0);
+  p.promo.click();
+  p.decline.click();
+  p.premium.click();
+  assert.deepEqual(intercepted, [p.promo, p.decline, p.premium]);
 });
 
 test('a atribuição é salva antes do clique e recuperada ao recarregar sem query', () => {

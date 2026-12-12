@@ -27,6 +27,12 @@ Os quatro links Hotmart (gatilho Básico, continuar com Básico, Completo promoc
 
 Teste local completo: `node --test tests/*.test.cjs`. O site não tem etapa de build; os arquivos estáticos e a função Node.js são publicados diretamente pela Vercel.
 
+## Dashboard tracker
+
+Snippet fornecido pelo proprietário instalado uma vez no `head`, com `defer`, origem `https://campaign-desk-collector-production.alvimtracker.workers.dev/tracker.js`, `data-site="6e907204-d235-4e66-a11a-9f77e28d9ca4"`, `data-view-content="auto"` e `referrerpolicy="origin"`. Os atributos foram mantidos conforme fornecidos. A coleta e o processamento dependem do serviço externo do dashboard.
+
+O código externo consultado envia PageView, ViewContent automático e InitiateCheckout para o coletor do dashboard; não chama `fbq`. O botão Básico é protegido com `preventDefault` na fase de captura, antes da execução do tracker defer: abrir o diálogo não deve causar saída para o checkout nem registrar InitiateCheckout no dashboard. Os links finais do diálogo e o Completo continuam disponíveis ao tracker. Os UTMs e SCK já preenchidos nos links são preservados pelo código externo consultado.
+
 ## Pixel e API de Conversões da Meta
 
 Pixel `1485843849540360`, somente `PageView`. A configuração automática está desativada (`autoConfig: false`). O fallback sem JavaScript envia somente PageView pelo navegador. A página não dispara `InitiateCheckout` ou `Purchase`; checkout e compra ficam na integração da Hotmart.
