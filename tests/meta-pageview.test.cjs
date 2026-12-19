@@ -9,6 +9,7 @@ const { randomUUID } = require('node:crypto');
 const handler = require('../api/meta-pageview.js');
 
 const origin = 'https://soscrochet.vercel.app';
+const customOrigin = 'https://miaccesovip.com';
 const envKeys = ['META_CAPI_ACCESS_TOKEN', 'META_CAPI_TEST_EVENT_CODE', 'VERCEL_ENV'];
 let savedEnv;
 beforeEach(() => {
@@ -24,14 +25,14 @@ afterEach(() => {
   }
 });
 
-function request() {
+function request(siteOrigin = origin) {
   return {
     method: 'POST',
     headers: {
-      origin, 'content-type': 'application/json', 'sec-fetch-site': 'same-origin',
+      origin: siteOrigin, 'content-type': 'application/json', 'sec-fetch-site': 'same-origin',
       'x-vercel-forwarded-for': '203.0.113.10', 'user-agent': 'Test browser'
     },
-    body: { eventId: 'pv_' + randomUUID(), eventTime: Math.floor(Date.now() / 1000), pageUrl: origin + '/' }
+    body: { eventId: 'pv_' + randomUUID(), eventTime: Math.floor(Date.now() / 1000), pageUrl: siteOrigin + '/' }
   };
 }
 function response() {
@@ -43,13 +44,13 @@ function response() {
     end() { return this; }
   };
 }
-function browser() {
+function browser(siteOrigin = origin) {
   const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   const script = html.match(/<script id="meta-pixel-pageview">([\s\S]*?)<\/script>/)[1];
   const requests = [], timers = [], listeners = {};
   const context = {
     crypto: { randomUUID }, URL, Date, Math,
-    location: { origin, href: origin + '/?fbclid=real-click-id&utm_source=facebook#plans' },
+    location: { origin: siteOrigin, href: siteOrigin + '/?fbclid=real-click-id&utm_source=facebook#plans' },
     document: {
       createElement: () => ({}),
       getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }]
@@ -103,6 +104,26 @@ test('uma visita compartilha o ID entre Pixel e API, inclusive ao sair antes do 
   assert.notEqual(next.context.fbq.queue[2][3].eventID, event.event_id);
 });
 
+test('o domínio personalizado envia PageView pelo Pixel e pela API com o mesmo ID', async t => {
+  const b = browser(customOrigin);
+  b.timers[0]();
+  assert.equal(b.requests.length, 1);
+  assert.equal(b.requests[0].url, '/api/meta-pageview');
+  const pixel = Array.from(b.context.fbq.queue.find(args => args[0] === 'track'));
+  const req = request(customOrigin), res = response();
+  req.body = JSON.parse(b.requests[0].options.body);
+  const fetch = t.mock.method(global, 'fetch', async (url, options) => {
+    const [event] = JSON.parse(options.body).data;
+    assert.equal(event.event_name, pixel[1]);
+    assert.equal(event.event_id, pixel[3].eventID);
+    assert.equal(event.event_source_url, customOrigin + '/');
+    return { ok: true, json: async () => ({ events_received: 1 }) };
+  });
+  await handler(req, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
 test('preserva cookies válidos e nunca aceita evento, pixel ou destino escolhidos pelo cliente', async t => {
   const req = request(), res = response();
   process.env.META_CAPI_TEST_EVENT_CODE = 'TEST_CODE';
@@ -137,6 +158,7 @@ test('rejeita requisições inválidas sem contatar a Meta', async t => {
     [400, r => { r.body = null; }],
     [413, r => { r.body.extra = 'x'.repeat(5000); }],
     [400, r => { r.body.pageUrl = 'https://other.example/'; }],
+    [400, r => { r.body.pageUrl = customOrigin + '/'; }],
     [400, r => { r.body.pageUrl = origin + '/api/meta-pageview'; }],
     [400, r => { r.body.eventId = 'invalid'; }],
     [400, r => { r.body.eventTime -= 700; }],

@@ -3,7 +3,10 @@
 const { isIP } = require('node:net');
 
 const PIXEL_ID = '1485843849540360';
-const SITE_ORIGIN = 'https://soscrochet.vercel.app';
+const SITE_ORIGINS = new Set([
+  'https://miaccesovip.com',
+  'https://soscrochet.vercel.app'
+]);
 const GRAPH_VERSION = 'v25.0';
 const MAX_BODY_BYTES = 4096;
 
@@ -28,7 +31,8 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'method_not_allowed' });
   }
-  if (req.headers.origin !== SITE_ORIGIN ||
+  const origin = req.headers.origin;
+  if (!SITE_ORIGINS.has(origin) ||
       (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin')) {
     return res.status(403).json({ error: 'origin_not_allowed' });
   }
@@ -51,7 +55,7 @@ module.exports = async function handler(req, res) {
   const now = Math.floor(Date.now() / 1000);
   try {
     pageUrl = new URL(body.pageUrl);
-    if (pageUrl.origin !== SITE_ORIGIN || pageUrl.username || pageUrl.password ||
+    if (pageUrl.origin !== origin || pageUrl.username || pageUrl.password ||
         !['/', '/index.html'].includes(pageUrl.pathname) ||
         !/^pv_[A-Za-z0-9_-]{16,100}$/.test(body.eventId) ||
         !Number.isInteger(body.eventTime) || Math.abs(now - body.eventTime) > 600) {
