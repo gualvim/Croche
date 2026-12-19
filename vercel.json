@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "soscrochet\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://miaccesovip.com/:path*",
+      "permanent": false
+    }
+  ]
+}
